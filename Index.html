@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Muskan! 🎂💖</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka, Pacifico, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Base Font & Theme Variables */
+    :root {
+      --pink-soft: #ffd6e0;
+      --pink-main: #ff8fab;
+      --pink-deep: #fb6f92;
+      --lavender: #e2d4f0;
+      --cream: #fff9f2;
+      --peach: #ffe5d9;
+      --text-main: #5b3b49;
+      --text-muted: #8c6676;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #fff0f5 0%, #f5ecff 50%, #fff6ec 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .font-cute {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Fullscreen Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Floating Background Elements */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      opacity: 0.65;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism Cute Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(251, 111, 146, 0.16), 0 8px 20px rgba(180, 140, 220, 0.12);
+    }
+
+    /* Step Transitions */
+    .step-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .step-section.active {
+      display: block;
+    }
+
+    .step-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cute Bouncy Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8fab 0%, #fb6f92 100%);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 8px 20px rgba(251, 111, 146, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(251, 111, 146, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+      color: #6b4c7a;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 6px 16px rgba(168, 85, 247, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Runaway "No" Button */
+    #btn-no {
+      transition: left 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        top 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 0.2s ease;
+      z-index: 30;
+    }
+
+    /* Toast Message */
+    #toast-msg {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #ffffff;
+      color: #e0527c;
+      border: 2px solid #ffc2d4;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(251, 111, 146, 0.22);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    #toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ===================== */
+    /* STEP 2: CAKE & CANDLE */
+    /* ===================== */
+    .cake-wrapper {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .flame-group {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame-group.extinguished {
+      opacity: 0;
+      transform: scale(0);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: scaleY(1) scaleX(1) rotate(-2deg);
+      }
+      50% {
+        transform: scaleY(1.12) scaleX(0.92) rotate(2deg);
+      }
+      100% {
+        transform: scaleY(0.96) scaleX(1.05) rotate(-1deg);
+      }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      transform: translateY(0) scale(0.5);
+    }
+
+    .smoke-puff.puffing {
+      animation: smokeRise 1.4s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.8;
+        transform: translateY(0) scale(0.6);
+      }
+      50% {
+        opacity: 0.45;
+        transform: translateY(-22px) translateX(6px) scale(1.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-48px) translateX(-4px) scale(2.1);
+      }
+    }
+
+    /* Gentle Bounce for Cute Stickers */
+    .gentle-bounce {
+      animation: gentleBounce 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* ===================== */
+    /* STEP 3: ENVELOPE      */
+    /* ===================== */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      margin: 24px auto 12px;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-container:hover {
+      transform: translateY(-4px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ffd6e4 0%, #ffc2d4 100%);
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(251, 111, 146, 0.25);
+      z-index: 1;
+    }
+
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      background: linear-gradient(180deg, #ffadc3 0%, #ff99b5 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s 0.3s;
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .env-pocket-left {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffe0ea 0%, #ffccd9 100%);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      z-index: 3;
+      border-bottom-left-radius: 14px;
+      border-top-left-radius: 14px;
+    }
+
+    .env-pocket-right {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(225deg, #ffe0ea 0%, #ffccd9 100%);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      z-index: 3;
+      border-bottom-right-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .env-pocket-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(0deg, #ffc2d4 0%, #ffd8e3 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      z-index: 3;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, #ff6b93, #e6396b);
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(214, 40, 90, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.4);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .env-letter-preview {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 130px;
+      background: #fffdf9;
+      border-radius: 10px;
+      z-index: 2;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px dashed #ffd1df;
+    }
+
+    /* Opened Envelope State */
+    .envelope-container.opened .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-container.opened .wax-seal {
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+    }
+
+    .envelope-container.opened .env-letter-preview {
+      transform: translateY(-65px);
+    }
+
+    /* Full Stationery Letter Card */
+    .stationery-card {
+      background-color: #fffdf8;
+      background-image: radial-gradient(#f3e3e9 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 2px solid #ffd6e0;
+      box-shadow: 0 18px 40px rgba(251, 111, 146, 0.18), 0 4px 12px rgba(0, 0, 0, 0.04);
+      position: relative;
+      display: none;
+      opacity: 0;
+      transform: translateY(25px) scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stationery-card.show {
+      display: block;
+    }
+
+    .stationery-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Virtual Hug Floating Hearts Burst */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      font-size: 1.8rem;
+      animation: burstFly 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Background Hearts & Sparkles -->
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <!-- Cute Toast Notification -->
+  <div id="toast-msg">Pakad ke dikhao! 😂</div>
+
+  <!-- Main Responsive Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto">
+
+    <!-- ===================================== -->
+    <!-- STEP 1: THE TEASE (Runaway No Button) -->
+    <!-- ===================================== -->
+    <section id="step-1" class="step-section active visible">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+        <!-- Decorative Top Pills -->
+        <div class="inline-flex items-center gap-2 bg-pink-100/80 text-pink-600 px-4 py-1.5 rounded-full text-xs sm:text-sm font-cute font-medium mb-4 border border-pink-200/70">
+          <span>✨</span> Special Birthday Edition <span>✨</span>
+        </div>
+
+        <!-- Cute Bear / Sparkle SVG Mascot -->
+        <div class="mx-auto w-28 h-28 mb-4 gentle-bounce">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+            <!-- Ears -->
+            <circle cx="30" cy="34" r="14" fill="#ffe0ea" stroke="#fb6f92" stroke-width="3"/>
+            <circle cx="30" cy="34" r="7" fill="#ffadc3"/>
+            <circle cx="90" cy="34" r="14" fill="#ffe0ea" stroke="#fb6f92" stroke-width="3"/>
+            <circle cx="90" cy="34" r="7" fill="#ffadc3"/>
+            <!-- Party Hat -->
+            <polygon points="60,4 42,32 78,32" fill="#e2d4f0" stroke="#a855f7" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="60" cy="4" r="5" fill="#fb6f92"/>
+            <path d="M51 18 Q60 24 69 18" stroke="#fb6f92" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Face -->
+            <ellipse cx="60" cy="68" rx="38" ry="34" fill="#fff9f2" stroke="#fb6f92" stroke-width="3"/>
+            <!-- Cheeks -->
+            <ellipse cx="38" cy="72" rx="7" ry="4.5" fill="#ffb3c6" opacity="0.75"/>
+            <ellipse cx="82" cy="72" rx="7" ry="4.5" fill="#ffb3c6" opacity="0.75"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="63" r="4" fill="#5b3b49"/>
+            <circle cx="47.5" cy="61.5" r="1.4" fill="#ffffff"/>
+            <circle cx="74" cy="63" r="4" fill="#5b3b49"/>
+            <circle cx="75.5" cy="61.5" r="1.4" fill="#ffffff"/>
+            <!-- Cute Smile -->
+            <path d="M54 70 Q60 76 66 70" stroke="#5b3b49" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="60" cy="67" rx="3.5" ry="2.2" fill="#fb6f92"/>
+          </svg>
+        </div>
+
+        <h1 class="font-script text-3xl sm:text-4xl text-pink-500 mb-2 leading-tight">
+          Hey Bestie Muskan! ✨
+        </h1>
+
+        <p class="text-base sm:text-lg font-semibold text-[#6d4859] mb-6 leading-relaxed px-1">
+          Aaj kisi special ka birthday hai...<br />
+          Ready for your little surprise? 🎁
+        </p>
+
+        <!-- Button Arena -->
+        <div id="button-arena" class="relative flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[110px] sm:min-h-[70px]">
+          <button
+            id="btn-yes"
+            class="btn-primary px-7 py-3.5 rounded-full text-base sm:text-lg font-semibold cursor-pointer w-48 sm:w-auto"
+          >
+            Yes, Ready! 💖
+          </button>
+
+          <button
+            id="btn-no"
+            class="btn-secondary px-6 py-3 rounded-full text-sm sm:text-base font-semibold cursor-pointer w-40 sm:w-auto"
+          >
+            No, later 😜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- STEP 2: INTERACTIVE CAKE & CANDLE     -->
+    <!-- ===================================== -->
+    <section id="step-2" class="step-section">
+      <div class="glass-card rounded-[2rem] p-6 sm:p-8 text-center">
+        <div class="inline-flex items-center gap-2 bg-purple-100/80 text-purple-600 px-4 py-1.5 rounded-full text-xs sm:text-sm font-cute font-medium mb-3 border border-purple-200/70">
+          <span>🎂</span> Make a Wish Time! <span>✨</span>
+        </div>
+
+        <h2 id="cake-heading" class="font-script text-3xl sm:text-4xl text-pink-500 mb-2 leading-snug">
+          Make a Wish, Muskan! 🎂✨
+        </h2>
+
+        <p id="cake-subtitle" class="text-sm sm:text-base font-semibold text-[#7d5667] mb-4">
+          Candle par tap karo bujhane ke liye! <br class="sm:hidden" />(ya wish maang kar button dabao)
+        </p>
+
+        <!-- Interactive Pastel Multi-Tier SVG Cake -->
+        <div id="cake-container" class="cake-wrapper select-none" title="Tap to blow candles!">
+          <svg viewBox="0 0 260 230" class="w-full h-full drop-shadow-lg">
+            <!-- Cake Plate -->
+            <ellipse cx="130" cy="206" rx="108" ry="16" fill="#ffe5ec" stroke="#ffadc3" stroke-width="2.5"/>
+            <ellipse cx="130" cy="202" rx="94" ry="11" fill="#ffffff"/>
+
+            <!-- Bottom Tier -->
+            <rect x="44" y="138" width="172" height="62" rx="14" fill="#ffc2d4"/>
+            <path d="M44 152 Q64 166 84 152 Q104 166 124 152 Q144 166 164 152 Q184 166 204 152 L216 146 L216 138 Q216 138 202 138 L58 138 Q44 138 44 138 Z" fill="#fff9f2"/>
+            <!-- Sprinkles Bottom -->
+            <circle cx="70" cy="176" r="3.2" fill="#ffffff"/>
+            <circle cx="96" cy="184" r="3" fill="#e2d4f0"/>
+            <circle cx="128" cy="174" r="3.5" fill="#fde047"/>
+            <circle cx="160" cy="182" r="3" fill="#ffffff"/>
+            <circle cx="188" cy="173" r="3.2" fill="#a855f7"/>
+
+            <!-- Top Tier -->
+            <rect x="74" y="88" width="112" height="54" rx="12" fill="#e9d5ff"/>
+            <path d="M74 100 Q92 114 110 100 Q128 114 146 100 Q164 114 186 100 L186 88 Q186 88 174 88 L86 88 Q74 88 74 88 Z" fill="#fff9f2"/>
+            <!-- Decorative Dots -->
+            <circle cx="98" cy="120" r="3" fill="#ff8fab"/>
+            <circle cx="130" cy="124" r="3.5" fill="#ff8fab"/>
+            <circle cx="162" cy="120" r="3" fill="#ff8fab"/>
+
+            <!-- Candles (3 Cute Striped Candles) -->
+            <!-- Left Candle -->
+            <rect x="97" y="54" width="12" height="36" rx="4" fill="#ff99b5"/>
+            <path d="M97 64 L109 58 M97 76 L109 70" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="103" y1="54" x2="103" y2="48" stroke="#5b3b49" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Center Candle -->
+            <rect x="124" y="44" width="12" height="46" rx="4" fill="#fde68a"/>
+            <path d="M124 56 L136 50 M124 70 L136 64 M124 82 L136 76" stroke="#fb6f92" stroke-width="2.5"/>
+            <line x1="130" y1="44" x2="130" y2="38" stroke="#5b3b49" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Right Candle -->
+            <rect x="151" y="54" width="12" height="36" rx="4" fill="#c4b5fd"/>
+            <path d="M151 64 L163 58 M151 76 L163 70" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="157" y1="54" x2="157" y2="48" stroke="#5b3b49" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Smoke Puffs (Shown when blown out) -->
+            <circle class="smoke-puff" cx="103" cy="40" r="6" fill="#d1d5db"/>
+            <circle class="smoke-puff" cx="130" cy="30" r="7" fill="#d1d5db"/>
+            <circle class="smoke-puff" cx="157" cy="40" r="6" fill="#d1d5db"/>
+
+            <!-- Flames -->
+            <g class="flame-group" id="flame-left">
+              <path d="M103 28 C96 36, 97 47, 103 48 C109 47, 110 36, 103 28 Z" fill="#fb923c"/>
+              <path d="M103 34 C99 39, 100 46, 103 47 C106 46, 107 39, 103 34 Z" fill="#fef08a"/>
+            </g>
+            <g class="flame-group" id="flame-center">
+              <path d="M130 16 C122 25, 123 37, 130 38 C137 37, 138 25, 130 16 Z" fill="#f97316"/>
+              <path d="M130 23 C126 28, 127 36, 130 37 C133 36, 134 28, 130 23 Z" fill="#fef08a"/>
+            </g>
+            <g class="flame-group" id="flame-right">
+              <path d="M157 28 C150 36, 151 47, 157 48 C163 47, 164 36, 157 28 Z" fill="#fb923c"/>
+              <path d="M157 34 C153 39, 154 46, 157 47 C160 46, 161 39, 157 34 Z" fill="#fef08a"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 flex flex-col items-center gap-3">
+          <button
+            id="btn-blow"
+            class="btn-primary px-7 py-3.5 rounded-full text-base sm:text-lg font-semibold cursor-pointer"
+          >
+            Blow Candles 💨
+          </button>
+
+          <button
+            id="btn-open-step3"
+            class="hidden btn-primary px-7 py-3.5 rounded-full text-base sm:text-lg font-semibold cursor-pointer animate-bounce"
+          >
+            Open Your Letter 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- STEP 3: ENVELOPE & HEARTFELT LETTER   -->
+    <!-- ===================================== -->
+    <section id="step-3" class="step-section">
+      <div class="envelope-stage">
+
+        <!-- Envelope View (Before Opening Full Letter) -->
+        <div id="envelope-box" class="glass-card rounded-[2rem] p-6 sm:p-8 text-center w-full">
+          <div class="inline-flex items-center gap-2 bg-pink-100/80 text-pink-600 px-4 py-1.5 rounded-full text-xs sm:text-sm font-cute font-medium mb-3 border border-pink-200/70">
+            <span>💌</span> A Special Note For You <span>✨</span>
+          </div>
+
+          <h2 class="font-script text-2xl sm:text-3xl text-pink-500 mb-1">
+            Tap to Open!
+          </h2>
+          <p class="text-sm font-semibold text-[#7d5667] mb-3">
+            For: Muskan (My Best Friend) 💕
+          </p>
+
+          <!-- Cute Interactive Sealed Envelope -->
+          <div id="envelope" class="envelope-container">
+            <div class="env-back"></div>
+
+            <!-- Letter Peeking Inside -->
+            <div class="env-letter-preview">
+              <span class="font-script text-pink-500 text-lg">Happy Birthday!</span>
+              <span class="text-xs text-[#8c6676] font-semibold mt-1">Dear Muskan ❤️</span>
+            </div>
+
+            <div class="env-pocket-left"></div>
+            <div class="env-pocket-right"></div>
+            <div class="env-pocket-bottom"></div>
+            <div class="env-flap-top"></div>
+
+            <!-- Heart Wax Seal -->
+            <div class="wax-seal">
+              <span class="text-white text-xl leading-none">❤</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-[#9c7888] font-medium mt-3">
+            Envelope par tap karo ✨
+          </p>
+        </div>
+
+        <!-- Full Opened Stationery Letter Card -->
+        <article id="stationery-card" class="stationery-card rounded-[1.8rem] p-6 sm:p-8 w-full text-left">
+          <!-- Cute Washi Tape Decoration -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 bg-pink-200/80 rounded-sm rotate-[-1deg] shadow-sm border border-pink-300/40 flex items-center justify-center text-[11px] font-cute text-pink-600 tracking-wide">
+            FOR MUSKAN 💖
+          </div>
+
+          <div class="mt-3 space-y-4 text-[0.95rem] sm:text-base leading-relaxed text-[#5b3b49] font-medium">
+            <p class="font-cute text-xl sm:text-2xl text-pink-500 text-center font-semibold">
+              🎂❤️ Happy Birthday! ❤️🎂
+            </p>
+
+            <p>
+              Kuch log zindagi mein sirf milte nahi, balki apni ek alag hi jagah bana lete hain. Tum bhi unhi khaas logon mein se ek ho.
+            </p>
+
+            <p>
+              Dua hai ki tumhari zindagi ka har din khushiyon se bhara ho, tumhare chehre ki smile kabhi kam na ho aur tumhare har chhote-bade sapne poore hon. ✨
+            </p>
+
+            <p>
+              Life mein chahe kitni bhi problems aayein, tum hamesha haste rehna, kyunki tumhari khushi bahut matter karti hai. ❤️
+            </p>
+
+            <p>
+              Bas itna kehna hai ki tum jaise ho, waise hi rehna… thode crazy, thode pagal aur bahut saare special! 😂❤️
+            </p>
+
+            <p>
+              May this year bring you endless happiness, beautiful memories and everything your heart wishes for.
+            </p>
+
+            <p class="font-semibold text-pink-600">
+              Once again, Happiest Birthday! 🥳🎁<br />
+              Keep smiling, keep shining and keep being YOU! ❤️
+            </p>
+
+            <div class="pt-3 border-t border-dashed border-pink-200 flex items-center justify-between">
+              <span class="font-script text-xl sm:text-2xl text-pink-500">
+                — Your Bestie 💖
+              </span>
+              <span class="text-2xl">🌸</span>
+            </div>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              id="btn-hug"
+              class="btn-primary px-6 py-3 rounded-full text-sm sm:text-base font-semibold cursor-pointer flex items-center justify-center gap-2"
+            >
+              Send Virtual Hugs 🤗
+            </button>
+            <button
+              id="btn-replay"
+              class="btn-secondary px-6 py-3 rounded-full text-sm sm:text-base font-semibold cursor-pointer flex items-center justify-center gap-2"
+            >
+              Replay Surprise 🔄
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================
+    // 1. FLOATING BACKGROUND HEARTS & SPARKLES
+    // =========================================
+    function createFloatingBackground() {
+      const container = document.getElementById('floating-bg');
+      const emojis = ['💖', '✨', '🌸', '💕', '🎀', '💫', '🩷'];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'float-item';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = 14 + Math.random() * 16 + 'px';
+        el.style.animationDuration = 9 + Math.random() * 10 + 's';
+        el.style.animationDelay = Math.random() * 10 + 's';
+        container.appendChild(el);
+      }
+    }
+
+    // =========================================
+    // 2. TOAST HELPER
+    // =========================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1500);
+    }
+
+    // =========================================
+    // 3. CONFETTI CANVAS ENGINE
+    // =========================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(amount = 110) {
+      const colors = ['#ff8fab', '#fb6f92', '#c084fc', '#fde047', '#f9a8d4', '#a5f3fc', '#fdba74'];
+      for (let i = 0; i < amount; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 100,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimationId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        if (p.y > canvas.height * 0.85) {
+          p.opacity -= 0.025;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.opacity > 0 && p.y < canvas.height + 20);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimationId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // =========================================
+    // 4. STEP NAVIGATION HELPER
+    // =========================================
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step-section').forEach(sec => {
+        sec.classList.remove('visible');
+        setTimeout(() => {
+          sec.classList.remove('active');
+        }, 300);
+      });
+
+      const target = document.getElementById(`step-${stepNumber}`);
+      setTimeout(() => {
+        target.classList.add('active');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            target.classList.add('visible');
+          });
+        });
+      }, 320);
+    }
+
+    // =========================================
+    // 5. STEP 1: RUNAWAY "NO" BUTTON
+    // =========================================
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    const teaseTexts = [
+      'Pakad ke dikhao! 😂',
+      'Oops, missed! 😜',
+      'No ka option nahi hai! 💅',
+      'Nice try, Muskan! 😆',
+      'Sirf YES dabao! 💖'
+    ];
+    let teaseIndex = 0;
+
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+      btnNo.style.position = 'fixed';
+
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - btnNo.offsetWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnNo.offsetHeight - pad);
+
+      const randomX = Math.floor(pad + Math.random() * (maxX - pad));
+      const randomY = Math.floor(pad + Math.random() * (maxY - pad));
+
+      btnNo.style.left = randomX + 'px';
+      btnNo.style.top = randomY + 'px';
+
+      showToast(teaseTexts[teaseIndex % teaseTexts.length]);
+      teaseIndex++;
+    }
+
+    btnNo.addEventListener('mouseenter', moveNoButton);
+    btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+    btnNo.addEventListener('click', moveNoButton);
+
+    btnYes.addEventListener('click', () => {
+      // Reset No button for future replay
+      btnNo.style.position = '';
+      btnNo.style.left = '';
+      btnNo.style.top = '';
+      launchConfetti(80);
+      goToStep(2);
+    });
+
+    // =========================================
+    // 6. STEP 2: INTERACTIVE CAKE & CANDLE BLOW
+    // =========================================
+    let candlesBlown = false;
+    const cakeContainer = document.getElementById('cake-container');
+    const btnBlow = document.getElementById('btn-blow');
+    const btnOpenStep3 = document.getElementById('btn-open-step3');
+    const cakeHeading = document.getElementById('cake-heading');
+    const cakeSubtitle = document.getElementById('cake-subtitle');
+
+    function blowCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+
+      // Extinguish flames
+      document.querySelectorAll('.flame-group').forEach(flame => {
+        flame.classList.add('extinguished');
+      });
+
+      // Trigger smoke puffs
+      document.querySelectorAll('.smoke-puff').forEach(smoke => {
+        smoke.classList.add('puffing');
+      });
+
+      // Celebration!
+      launchConfetti(160);
+      setTimeout(() => launchConfetti(90), 450);
+
+      cakeHeading.textContent = 'Yayy! Happy Birthday Muskan! 🥳🎉';
+      cakeSubtitle.textContent = 'Tumhari saari wishes zaroor poori hon! ✨';
+
+      btnBlow.classList.add('hidden');
+      btnOpenStep3.classList.remove('hidden');
+    }
+
+    cakeContainer.addEventListener('click', blowCandles);
+    btnBlow.addEventListener('click', blowCandles);
+
+    btnOpenStep3.addEventListener('click', () => {
+      goToStep(3);
+    });
+
+    // =========================================
+    // 7. STEP 3: ENVELOPE & LETTER
+    // =========================================
+    const envelope = document.getElementById('envelope');
+    const envelopeBox = document.getElementById('envelope-box');
+    const stationeryCard = document.getElementById('stationery-card');
+    let envelopeOpened = false;
+
+    envelope.addEventListener('click', () => {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      envelope.classList.add('opened');
+      launchConfetti(70);
+
+      setTimeout(() => {
+        envelopeBox.style.display = 'none';
+        stationeryCard.classList.add('show');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            stationeryCard.classList.add('visible');
+          });
+        });
+      }, 950);
+    });
+
+    // Virtual Hugs Floating Heart Burst
+    document.getElementById('btn-hug').addEventListener('click', (e) => {
+      const rect = e.target.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const heartEmojis = ['💖', '🤗', '💕', '🩷', '✨', '❤️'];
+
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement('span');
+        h.className = 'burst-heart';
+        h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        h.style.left = centerX + 'px';
+        h.style.top = centerY + 'px';
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 90 + Math.random() * 140;
+        const tx = Math.cos(angle) * dist + 'px';
+        const ty = Math.sin(angle) * dist - 60 + 'px';
+        const rot = (Math.random() - 0.5) * 90 + 'deg';
+
+        h.style.setProperty('--tx', tx);
+        h.style.setProperty('--ty', ty);
+        h.style.setProperty('--rot', rot);
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }
+      showToast('Sending you the warmest virtual hug! 🤗💖');
+    });
+
+    // Replay Surprise
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      // Reset Step 2
+      candlesBlown = false;
+      document.querySelectorAll('.flame-group').forEach(f => f.classList.remove('extinguished'));
+      document.querySelectorAll('.smoke-puff').forEach(s => s.classList.remove('puffing'));
+      cakeHeading.textContent = 'Make a Wish, Muskan! 🎂✨';
+      cakeSubtitle.innerHTML = 'Candle par tap karo bujhane ke liye! <br class="sm:hidden" />(ya wish maang kar button dabao)';
+      btnBlow.classList.remove('hidden');
+      btnOpenStep3.classList.add('hidden');
+
+      // Reset Step 3
+      envelopeOpened = false;
+      envelope.classList.remove('opened');
+      stationeryCard.classList.remove('visible', 'show');
+      envelopeBox.style.display = 'block';
+
+      // Reset Step 1
+      btnNo.style.position = '';
+      btnNo.style.left = '';
+      btnNo.style.top = '';
+      teaseIndex = 0;
+
+      goToStep(1);
+    });
+
+    // Initialize floating background on load
+    window.addEventListener('load', createFloatingBackground);
+  </script>
+</body>
+</html>
